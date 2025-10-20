@@ -1,6 +1,9 @@
 const displayWeather = (location) => {
+  const loading = document.querySelector(".loading");
+
   async function fetchData() {
     try {
+      if (loading) loading.style.display = "flex";
       const response = await fetch(
         `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${encodeURIComponent(location)}?unitGroup=metric&include=days&key=RA6V39VMDCPTURYDF92CSJ7KM&contentType=json`,
       );
@@ -12,6 +15,8 @@ const displayWeather = (location) => {
       return data;
     } catch (err) {
       console.error("Error fetching weather data:", err);
+    } finally {
+      if (loading) loading.style.display = "none";
     }
   }
 
@@ -86,7 +91,8 @@ const displayWeather = (location) => {
 
     parent.appendChild(container);
   }
-
+  const placeholder = document.querySelector(".indication");
+  if (placeholder != null) placeholder.remove();
   displayData();
 };
 

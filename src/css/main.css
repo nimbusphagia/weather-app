@@ -1,19 +1,54 @@
 body {
-  margin: 8vh 0 0;
+  margin: 7vh 0 0;
   padding: 1em 0;
   font-family: "Helvetica";
   text-align: center;
-  --mainBorder: 2px solid black;
+  --mainBorder: 3px solid var(--light);
   --borderRadius: 10px;
+  --darkest: #0d1117;
+  --dark: #161b22;
+  --light: #58a6ff;
+  --lightest: #9290c3;
+  --txtPrim: #e5e7eb;
+  --txtSec: #9ca3af;
+  background-color: var(--darkest);
 }
 h1,
 h2,
 h3,
 h4,
 h5,
-p {
+p,
+label {
   margin: 0;
   padding: none;
+  color: var(--txtPrim);
+}
+input {
+  border: none;
+  outline: none;
+  background: none;
+  box-shadow: none;
+  padding: 5px 10px;
+  margin: auto;
+  font: inherit;
+  color: inherit;
+  background-color: var(--dark);
+  color: var(--txtPrim);
+  border-radius: 5px;
+  width: 130px;
+  text-align: center;
+}
+input:focus {
+  border: 1px solid var(--txtPrim);
+}
+button {
+  font-weight: 550;
+}
+header {
+  margin: 0 0 3vh 0;
+  font-size: 1.6em;
+  color: var(--light);
 }
 body,
 main {
@@ -23,10 +58,19 @@ main {
 }
 form {
   padding: 0.5em 0;
+  display: flex;
+  gap: 1.5em;
+  justify-content: center;
+}
+.indication {
+  font-weight: 550;
+  font-style: italic;
+  margin-top: 20vh;
 }
 .weatherDisplay,
 .weatherData {
   display: none;
+  background-color: var(--dark);
 }
 .weatherDisplay {
   border: var(--mainBorder);
@@ -47,6 +91,7 @@ form {
   /*display: flex;*/
   flex-direction: column;
   gap: 0.5em;
+  border: 3px solid var(--light);
 }
 .weatherProjections {
   display: flex;
@@ -55,9 +100,42 @@ form {
 .weatherDescription {
   margin: 0;
   height: fit-content;
+  color: var(--light);
+  font-weight: 600;
 }
 .dayItem {
   padding: 1em;
-  border: var(--mainBorder);
+  border: 3px solid var(--light);
   border-radius: var(--borderRadius);
+  background-color: var(--dark);
+}
+/*loader*/
+.loading {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #e5e7eb;
+  background-color: rgba(0, 0, 0, 0.5);
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  backdrop-filter: blur(3px);
+  font-size: 1.1rem;
+}
+
+/* Simple animated spinner */
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid #2d333b;
+  border-top: 3px solid #58a6ff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }

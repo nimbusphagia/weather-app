@@ -7,20 +7,30 @@
   </head>
   <body>
     <header>
-      <h1 class="bodyTitle">Weather.App</h1>
+      <h1 class="bodyTitle">Weather App</h1>
     </header>
     <main>
       <div>
         <form action="">
-          <input
-            type="text"
-            id="txtLocation"
-            name="location"
-            placeholder="Search by location"
-            value=""
-          />
-          <button type="button">Search</button>
+          <div class="formItem">
+            <label for="txtCity">City:</label>
+            <input type="text" id="txtCity" name="city"  value="" minlength="3" required/>
+          </div>
+          <div class="formItem">
+            <label for="txtCountry">Country:</label>
+            <input type="text" id="txtCountry" name="country"  value="" minlength="3" required/>
+          </div>
+
+          <button type="submit">Search</button>
         </form>
+       
+<div class="loading" hidden>
+  <div class="spinner"></div>
+  <p>Fetching weather...</p>
+</div>
+      <h3 class="indication">
+          Find out what the sky’s like in...
+      </h3>
         <div class="weatherDisplay">
           <h2 class="city"></h2>
           <h2 class="temperature"></h2>
@@ -28,7 +38,9 @@
           <h4 class="minMax"></h4>
         </div>
       </div>
+
       <div class="weatherData">
+
         <div class="weatherDescription"">
           <p></p>
         </div>
